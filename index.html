@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Punch Battles — Official Hub &amp; SVG Asset Showcase</title>
+  <meta name="description" content="Official hub and scalable SVG icon showcase for Punch Battles on Roblox. Clean Liquid Glass dark interface with instant raw GitHub URL copying." />
+  <style>
+    /* =========================================================================
+       PUNCH BATTLES — LIQUID GLASS DARK DESIGN SYSTEM (ZERO NEON!)
+       Translucent frosted obsidian surfaces, crisp 1px specular borders,
+       matte brushed gold & crimson accents, and zero glowing neon effects.
+       ========================================================================= */
+    :root {
+      --bg-base: #0b0d12;
+      --bg-elevated: #12151e;
+      --glass-surface: rgba(24, 28, 38, 0.56);
+      --glass-surface-hover: rgba(33, 39, 53, 0.68);
+      --glass-strong: rgba(18, 21, 30, 0.78);
+      --glass-pill: rgba(255, 255, 255, 0.06);
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --border-hover: rgba(255, 255, 255, 0.22);
+      --specular-top: rgba(255, 255, 255, 0.14);
+
+      --text-primary: #f2f4f8;
+      --text-secondary: #a4adbe;
+      --text-muted: #768096;
+
+      /* Refined matte Punch Battles accents (warm gold + frosted crimson) */
+      --accent-crimson: #b53f43;
+      --accent-crimson-hover: #c94b4f;
+      --accent-gold: #d6b66e;
+      --accent-green: #45a06b;
+
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+
+      --shadow-glass: 0 18px 42px rgba(0, 0, 0, 0.42), inset 0 1px 0 var(--specular-top);
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 var(--specular-top);
+      --transition-smooth: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+
+      --icon-preview-size: 40px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Soft matte atmospheric light pools behind glass panels (no neon glow) */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    body::before {
+      background:
+        radial-gradient(62% 46% at 18% 8%, rgba(112, 128, 160, 0.16) 0%, transparent 65%),
+        radial-gradient(50% 42% at 86% 16%, rgba(162, 134, 86, 0.11) 0%, transparent 62%),
+        radial-gradient(56% 50% at 50% 95%, rgba(128, 60, 64, 0.11) 0%, transparent 70%);
+    }
+
+    /* Subtle frosted architectural dot grid */
+    body::after {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.15));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1140px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    /* Reusable Liquid Glass Panel */
+    .glass {
+      background: var(--glass-surface);
+      backdrop-filter: blur(22px) saturate(130%);
+      -webkit-backdrop-filter: blur(22px) saturate(130%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* =========================================================================
+       STICKY NAVIGATION BAR
+       ========================================================================= */
+    .navbar-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      margin-top: 14px;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.72rem 1.05rem;
+      border-radius: var(--radius-lg);
+      background: var(--glass-strong);
+      backdrop-filter: blur(24px) saturate(135%);
+      -webkit-backdrop-filter: blur(24px) saturate(135%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-glass);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1.04rem;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(155deg, rgba(181, 63, 67, 0.72), rgba(92, 30, 34, 0.75));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background var(--transition-smooth), color var(--transition-smooth);
+    }
+
+    .nav-links a:hover {
+      background: var(--glass-pill);
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    /* =========================================================================
+       BUTTON SYSTEM (LIQUID GLASS + MATTE PRIMARY)
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.62rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      transition:
+        transform var(--transition-smooth),
+        background var(--transition-smooth),
+        border-color var(--transition-smooth),
+        box-shadow var(--transition-smooth);
+      white-space: nowrap;
+    }
+
+    .btn img {
+      width: 17px;
+      height: 17px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .btn:hover {
+      transform: translateY(-1.5px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, rgba(196, 74, 78, 0.92), rgba(154, 48, 52, 0.94));
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(180deg, rgba(212, 84, 88, 0.95), rgba(168, 54, 58, 0.96));
+      border-color: rgba(255, 255, 255, 0.30);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--border-hover);
+    }
+
+    .btn-lg {
+      padding: 0.82rem 1.45rem;
+      font-size: 0.96rem;
+      border-radius: 14px;
+    }
+
+    .btn-sm {
+      padding: 0.48rem 0.82rem;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* =========================================================================
+       HERO SECTION
+       ========================================================================= */
+    .hero {
+      padding: 3.4rem 0 2.4rem;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      padding: clamp(2rem, 4.5vw, 3.6rem);
+      overflow: hidden;
+      box-shadow: var(--shadow-glass);
+    }
+
+    /* Subtle frosted top-edge refraction band */
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, transparent 42%, rgba(214, 182, 110, 0.04) 100%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.65fr);
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: rgba(214, 182, 110, 0.10);
+      border: 1px solid rgba(214, 182, 110, 0.24);
+      margin-bottom: 1.1rem;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 5.2vw, 3.85rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .hero h1 span {
+      color: var(--accent-gold);
+    }
+
+    .hero-desc {
+      max-width: 56ch;
+      font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Right Hero Frosted Emblem Card */
+    .hero-emblem {
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      background: rgba(13, 16, 23, 0.58);
+      border: 1px solid var(--border-subtle);
+      box-shadow: inset 0 1px 0 var(--specular-top);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .emblem-crest {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(160deg, rgba(181, 63, 67, 0.65), rgba(38, 42, 56, 0.85));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .emblem-crest img {
+      width: 36px;
+      height: 36px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+
+    .stat-tile {
+      padding: 0.75rem 0.8rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .stat-lbl {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* =========================================================================
+       SECTION HEADERS
+       ========================================================================= */
+    section {
+      padding: 2.3rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 750;
+      letter-spacing: -0.025em;
+    }
+
+    .section-sub {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 58ch;
+      margin-top: 0.3rem;
+    }
+
+    /* =========================================================================
+       FEATURES CARD GRID
+       ========================================================================= */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1rem;
+    }
+
+    .feature-card {
+      border-radius: var(--radius-lg);
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition:
+        transform var(--transition-smooth),
+        background var(--transition-smooth),
+        border-color var(--transition-smooth);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      background: var(--glass-surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .feature-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .feature-icon-box img {
+      width: 23px;
+      height: 23px;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .feature-card p {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .feature-tag {
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0.25rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* =========================================================================
+       SVG ICONS PREVIEW & COPY-URL SHOWCASE
+       ========================================================================= */
+    .icon-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .size-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.26rem;
+      border-radius: var(--radius-md);
+      background: rgba(18, 21, 30, 0.72);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .size-control-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0 0.55rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .size-control-label img {
+      width: 14px;
+      height: 14px;
+      opacity: 0.75;
+    }
+
+    .size-btn {
+      padding: 0.32rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: background var(--transition-smooth), color var(--transition-smooth), border-color var(--transition-smooth);
+    }
+
+    .size-btn.active,
+    .size-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .base-url-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.78rem 1rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.15rem;
+      font-size: 0.82rem;
+    }
+
+    .base-url-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--text-secondary);
+      word-break: break-all;
+    }
+
+    .base-url-code strong {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .icon-card {
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition:
+        transform var(--transition-smooth),
+        background var(--transition-smooth),
+        border-color var(--transition-smooth);
+    }
+
+    .icon-card:hover {
+      transform: translateY(-3px);
+      background: var(--glass-surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .icon-stage {
+      height: 112px;
+      border-radius: var(--radius-md);
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.16)),
+        rgba(12, 14, 20, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .icon-stage img {
+      width: var(--icon-preview-size);
+      height: var(--icon-preview-size);
+      display: block;
+      transition: transform var(--transition-smooth), width var(--transition-smooth), height var(--transition-smooth);
+    }
+
+    .icon-card:hover .icon-stage img {
+      transform: scale(1.08);
+    }
+
+    .icon-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .icon-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .icon-label {
+      font-size: 0.96rem;
+      font-weight: 650;
+      color: var(--text-primary);
+    }
+
+    .icon-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.16rem 0.45rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .icon-filename {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+    }
+
+    .icon-usage {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .icon-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.45rem;
+      margin-top: auto;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 0.54rem 0.78rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background var(--transition-smooth), border-color var(--transition-smooth), color var(--transition-smooth);
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--border-hover);
+    }
+
+    .copy-btn.copied {
+      background: rgba(69, 160, 107, 0.22);
+      border-color: rgba(69, 160, 107, 0.55);
+      color: #a9ebc2;
+    }
+
+    .raw-link-btn {
+      padding: 0.54rem 0.66rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition-smooth), color var(--transition-smooth), border-color var(--transition-smooth);
+    }
+
+    .raw-link-btn:hover {
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+    }
+
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    footer {
+      padding: 2.5rem 0 3.2rem;
+    }
+
+    .footer-bar {
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.45rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      transition: color var(--transition-smooth);
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       TOAST NOTIFICATION (GLASS PILL)
+       ========================================================================= */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      padding: 0.7rem 1.15rem;
+      border-radius: 999px;
+      background: rgba(18, 22, 31, 0.90);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: calc(100% - 2rem);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 860px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .navbar {
+        padding: 0.65rem 0.85rem;
+      }
+
+      .nav-actions .btn-glass span {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 2rem;
+      }
+
+      .hero-card {
+        padding: 1.5rem;
+      }
+
+      .hero-cta .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       STICKY GLASS NAVIGATION
+       ======================================================================= -->
+  <div class="navbar-wrap">
+    <div class="container">
+      <nav class="navbar" aria-label="Primary Navigation">
+        <a href="#top" class="brand">
+          <span class="brand-mark">
+            <img src="icons/punch-fist.svg" alt="Punch Battles Logo" />
+          </span>
+          <span>Punch Battles</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#icons">SVG Icons</a></li>
+          <li><a href="https://github.com/chrisvou25-bit/PunchBattlesAssets" target="_blank" rel="noopener noreferrer">Assets Repo</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a class="btn btn-glass btn-sm" href="https://github.com/chrisvou25-bit/PunchBattlesAssets" target="_blank" rel="noopener noreferrer">
+            <img src="icons/github.svg" alt="" aria-hidden="true" />
+            <span>GitHub</span>
+          </a>
+          <!-- Replace the Roblox experience link below if your Place ID changes -->
+          <a class="btn btn-primary btn-sm" href="https://www.roblox.com/games/7381273746" target="_blank" rel="noopener noreferrer">
+            <img src="icons/play.svg" alt="" aria-hidden="true" />
+            <span>Play</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <main id="top" class="container">
+
+    <!-- =====================================================================
+         HERO SECTION
+         ===================================================================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-card glass">
+        <div class="hero-inner">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Official Roblox Game Hub &amp; Asset Kit
+            </div>
+            <h1 id="hero-title">Step Into the Ring.<br /><span>Punch Battles</span>.</h1>
+            <p class="hero-desc">
+              Launch rivals into the void across custom arenas, climb 8 Ranked Divisions,
+              chain escalating killstreaks, and uncover hidden rooms across the map.
+              Everything below serves as our official hub and clean SVG icon repository.
+            </p>
+            <div class="hero-cta">
+              <!-- Play on Roblox button (update href anytime) -->
+              <a class="btn btn-primary btn-lg" href="https://www.roblox.com/games/7381273746" target="_blank" rel="noopener noreferrer">
+                <img src="icons/play.svg" alt="" aria-hidden="true" />
+                Play on Roblox
+              </a>
+              <a class="btn btn-glass btn-lg" href="#icons">
+                <img src="icons/punch-fist.svg" alt="" aria-hidden="true" />
+                Browse SVG Icons
+              </a>
+              <a class="btn btn-glass btn-lg" href="https://github.com/chrisvou25-bit/PunchBattlesAssets" target="_blank" rel="noopener noreferrer">
+                <img src="icons/github.svg" alt="" aria-hidden="true" />
+                Repository
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-emblem" aria-label="Game Highlights">
+            <div class="emblem-crest">
+              <img src="icons/punch-fist.svg" alt="Punch Battles Emblem" />
+            </div>
+            <div class="stat-grid">
+              <div class="stat-tile">
+                <div class="stat-val">4+</div>
+                <div class="stat-lbl">Main Arenas</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-val">8</div>
+                <div class="stat-lbl">Minigames</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-val">9</div>
+                <div class="stat-lbl">Streak Phases</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-val">8 SVGs</div>
+                <div class="stat-lbl">Vector Icons</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         KEY FEATURES CARD GRID
+         ===================================================================== -->
+    <section id="features" aria-labelledby="features-heading">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Core Gameplay</p>
+          <h2 id="features-heading" class="section-title">Built for Pure Arena Brawling</h2>
+          <p class="section-sub">
+            Co-owned and actively developed for fast knockback combat, high-skill 1v1 duels,
+            seasonal progression, and community-discovered secrets.
+          </p>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card glass">
+          <div class="feature-icon-box">
+            <img src="icons/arena.svg" alt="Arenas Icon" />
+          </div>
+          <h3>Arenas &amp; 1v1 Duels</h3>
+          <p>
+            Battle across Classic Arena, Snowy Island, North Pole Citadel, the Polar Express
+            train roof, and Best-of-3 Colosseum Duels with custom abilities.
+          </p>
+          <span class="feature-tag">4 Maps + Colosseum</span>
+        </article>
+
+        <article class="feature-card glass">
+          <div class="feature-icon-box">
+            <img src="icons/badge.svg" alt="Badges and Ranked Icon" />
+          </div>
+          <h3>Badges &amp; Ranked Profiles</h3>
+          <p>
+            Earn Roblox badges, track your ELO from Bronze to ELITE, claim Season 1 milestone
+            fists, and inspect player stats, best killstreaks, and reputation.
+          </p>
+          <span class="feature-tag">Bronze &rarr; ELITE</span>
+        </article>
+
+        <article class="feature-card glass">
+          <div class="feature-icon-box">
+            <img src="icons/update.svg" alt="Updates and Punch Pass Icon" />
+          </div>
+          <h3>Updates &amp; Punch Pass</h3>
+          <p>
+            Level up through the 20-Tier Christmas Punch Pass with Daily &amp; Weekly quests,
+            or jump into the 8-game Punch Battles Minigames arcade for extra rewards.
+          </p>
+          <span class="feature-tag">20-Tier Pass + Arcade</span>
+        </article>
+
+        <article class="feature-card glass">
+          <div class="feature-icon-box">
+            <img src="icons/secret.svg" alt="Secret Rooms Icon" />
+          </div>
+          <h3>Secret Rooms &amp; Fists</h3>
+          <p>
+            Uncover invisible portals, multi-jump rituals, hidden realms, and rare unlockable
+            Secret Fists tucked away for explorers who look beyond the main lobby.
+          </p>
+          <span class="feature-tag">19+ Discoverables</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SVG ICONS PREVIEW & RAW GITHUB URL COPY SECTION
+         ===================================================================== -->
+    <section id="icons" aria-labelledby="icons-heading">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Scalable Vector Assets</p>
+          <h2 id="icons-heading" class="section-title">Custom SVG Icon Pack</h2>
+          <p class="section-sub">
+            Clean, self-contained <code>24&times;24</code> vector icons with zero external dependencies.
+            Click any button to copy its raw GitHub URL straight to your clipboard.
+          </p>
+        </div>
+
+        <div class="icon-toolbar">
+          <div class="size-control" role="group" aria-label="Preview icon size">
+            <span class="size-control-label">
+              <img src="icons/settings.svg" alt="" aria-hidden="true" />
+              Size
+            </span>
+            <button type="button" class="size-btn" data-size="24">24px</button>
+            <button type="button" class="size-btn active" data-size="40">40px</button>
+            <button type="button" class="size-btn" data-size="56">56px</button>
+          </div>
+          <button type="button" id="copyAllBtn" class="btn btn-glass btn-sm">
+            Copy All Raw URLs
+          </button>
+        </div>
+      </div>
+
+      <div class="base-url-bar glass">
+        <div class="base-url-code">
+          <strong>Raw Base Path:</strong>
+          https://raw.githubusercontent.com/chrisvou25-bit/PunchBattlesAssets/main/PunchBattlesHTML/icons/
+        </div>
+      </div>
+
+      <!-- Cards are rendered cleanly by the inline script below -->
+      <div id="iconsGrid" class="icons-grid" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="container">
+    <div class="footer-bar glass">
+      <div>
+        <strong>Punch Battles</strong> &mdash; Co-Owned Roblox Arena Experience &amp; Asset Repository
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to Top</a>
+        <a href="#features">Features</a>
+        <a href="#icons">SVG Icons</a>
+        <a href="https://github.com/chrisvou25-bit/PunchBattlesAssets" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast feedback banner -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- =======================================================================
+       INTERACTIVE ICON CATALOG, CLIPBOARD COPY & PREVIEW SIZE CONTROLS
+       ======================================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      // Raw GitHub base URL for the icons folder
+      const RAW_BASE_URL =
+        "https://raw.githubusercontent.com/chrisvou25-bit/PunchBattlesAssets/main/PunchBattlesHTML/icons/";
+
+      // Complete manifest of all 8 custom SVG files inside PunchBattlesHTML/icons/
+      const ICONS = [
+        {
+          file: "punch-fist.svg",
+          name: "Punch Fist",
+          category: "Logo / Combat",
+          usage: "Primary brand mark, combat HUD, and punch indicators."
+        },
+        {
+          file: "arena.svg",
+          name: "Arena",
+          category: "Maps",
+          usage: "Map teleporters, arena cards, and Colosseum 1v1 Duels."
+        },
+        {
+          file: "badge.svg",
+          name: "Badge",
+          category: "Ranked",
+          usage: "Roblox badges, Ranked divisions, and player milestones."
+        },
+        {
+          file: "secret.svg",
+          name: "Secret Room",
+          category: "Secrets",
+          usage: "Locked secret areas, rituals, and hidden fist unlocks."
+        },
+        {
+          file: "update.svg",
+          name: "Update",
+          category: "Patch Notes",
+          usage: "Changelogs, seasonal drops, and Punch Pass releases."
+        },
+        {
+          file: "play.svg",
+          name: "Play",
+          category: "Action",
+          usage: "Primary launch CTA, minigame start buttons, and trailers."
+        },
+        {
+          file: "github.svg",
+          name: "GitHub",
+          category: "Repository",
+          usage: "Direct links to the PunchBattlesAssets repository."
+        },
+        {
+          file: "settings.svg",
+          name: "Settings",
+          category: "UI / Options",
+          usage: "Game preferences, audio toggles, and interface controls."
+        }
+      ];
+
+      const grid = document.getElementById("iconsGrid");
+      const toastEl = document.getElementById("toast");
+      const copyAllBtn = document.getElementById("copyAllBtn");
+      const sizeButtons = document.querySelectorAll(".size-btn");
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2400);
+      }
+
+      // Cross-environment clipboard copy (works on HTTPS, GitHub Pages, and local file://)
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {
+            // Fall through to legacy fallback
+          }
+        }
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(temp);
+        return ok;
+      }
+
+      // Render every SVG preview card
+      ICONS.forEach((icon) => {
+        const rawUrl = RAW_BASE_URL + icon.file;
+        const localSrc = "icons/" + icon.file;
+
+        const card = document.createElement("article");
+        card.className = "icon-card glass";
+
+        card.innerHTML = `
+          <div class="icon-stage">
+            <img
+              src="${localSrc}"
+              alt="${icon.name} SVG icon"
+              loading="lazy"
+              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${rawUrl}';}"
+            />
+          </div>
+          <div class="icon-meta">
+            <div class="icon-title-row">
+              <span class="icon-label">${icon.name}</span>
+              <span class="icon-badge">${icon.category}</span>
+            </div>
+            <div class="icon-filename">${icon.file}</div>
+            <p class="icon-usage">${icon.usage}</p>
+          </div>
+          <div class="icon-actions">
+            <button type="button" class="copy-btn" data-url="${rawUrl}" data-file="${icon.file}">
+              Copy Raw URL
+            </button>
+            <a class="raw-link-btn" href="${rawUrl}" target="_blank" rel="noopener noreferrer" title="Open raw SVG">
+              Raw
+            </a>
+          </div>
+        `;
+
+        const btn = card.querySelector(".copy-btn");
+        btn.addEventListener("click", async () => {
+          const ok = await copyText(rawUrl);
+          if (ok) {
+            btn.textContent = "Copied!";
+            btn.classList.add("copied");
+            showToast("Copied raw URL for " + icon.file);
+            setTimeout(() => {
+              btn.textContent = "Copy Raw URL";
+              btn.classList.remove("copied");
+            }, 1800);
+          } else {
+            showToast("Copy blocked — use the Raw link to copy manually.");
+          }
+        });
+
+        grid.appendChild(card);
+      });
+
+      // Preview size toggle (24px / 40px / 56px)
+      sizeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sizeButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.documentElement.style.setProperty("--icon-preview-size", btn.dataset.size + "px");
+        });
+      });
+
+      // Copy all 8 raw GitHub URLs at once
+      copyAllBtn.addEventListener("click", async () => {
+        const allUrls = ICONS.map((i) => RAW_BASE_URL + i.file).join("\n");
+        const ok = await copyText(allUrls);
+        if (ok) {
+          showToast("Copied all " + ICONS.length + " raw GitHub SVG URLs!");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
